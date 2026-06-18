@@ -1,0 +1,3960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGFeroni - Premium Footwear</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #00d4ff;
+            --secondary: #ff006e;
+            --dark: #0a0e27;
+            --light: #f0f0ff;
+            --accent: #06ffa5;
+            --purple: #b537f2;
+            --pink: #ff006e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Bubble Background */
+        .bubbles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f4a 50%, #0f1a3a 100%);
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.15) 0%, rgba(255, 0, 110, 0.1) 100%);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Wavy Divider */
+        .wave-divider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+
+        .wave-divider svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 100px;
+        }
+
+        .wave-divider .shape-fill {
+            fill: var(--light);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(41, 47, 54, 0.8);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .nav-icon:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .icon-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 500px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textGlow 3s ease-in-out infinite alternate;
+            text-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
+        }
+
+        @keyframes textGlow {
+            0% { 
+                filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+            }
+            100% { 
+                filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.8)) drop-shadow(0 0 20px rgba(255, 0, 110, 0.6));
+            }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: rgba(247, 255, 247, 0.8);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4), 0 10px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6), 0 15px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Shoe Showcase */
+        .shoe-showcase {
+            position: relative;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-shoes {
+            position: relative;
+            width: 100%;
+            height: 80%;
+        }
+
+        .floating-shoe {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3), 0 15px 30px rgba(0, 0, 0, 0.5);
+            animation: floatShoe 8s ease-in-out infinite;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            border: 2px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .floating-shoe:hover {
+            transform: scale(1.1);
+            z-index: 10;
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.6), 0 20px 40px rgba(0, 0, 0, 0.7);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+
+        .floating-shoe img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .shoe-1 {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shoe-2 {
+            top: 20%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .shoe-3 {
+            bottom: 15%;
+            left: 20%;
+            animation-delay: 2s;
+        }
+
+        .shoe-4 {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        .shoe-5 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 250px;
+            animation-delay: 4s;
+            z-index: 5;
+        }
+
+        @keyframes floatShoe {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(0) rotate(0deg);
+            }
+            75% {
+                transform: translateY(20px) rotate(-5deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        /* Featured Shoes */
+        .featured-shoes {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f4a 50%, #0f1a3a 100%);
+            color: var(--dark);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--primary);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 30px 0 0 30px;
+            font-size: 1rem;
+            outline: none;
+            background: rgba(0, 212, 255, 0.05);
+            color: var(--light);
+        }
+
+        .search-input::placeholder {
+            color: rgba(0, 212, 255, 0.5);
+        }
+
+        .search-btn {
+            padding: 0 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .shoes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .shoe-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+        }
+
+        .shoe-card:hover {
+            transform: translateY(-15px) rotateY(5deg);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.3), 0 20px 40px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .shoe-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.5s ease;
+        }
+
+        .shoe-card:hover .shoe-image {
+            transform: scale(1.1);
+        }
+
+        .shoe-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .shoe-info {
+            padding: 20px;
+        }
+
+        .shoe-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .shoe-category {
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .shoe-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .shoe-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        .rating-count {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .shoe-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .add-to-cart, .wishlist-btn, .quick-view {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .add-to-cart:hover {
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .wishlist-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .wishlist-btn:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .quick-view {
+            background: rgba(0, 212, 255, 0.15);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .quick-view:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: scale(1.05);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f4a 50%, #0f1a3a 100%);
+            color: var(--light);
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            flex: 1;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.3), 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: floatImage 5s ease-in-out infinite;
+            border: 2px solid rgba(0, 212, 255, 0.2);
+        }
+
+        @keyframes floatImage {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 50px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f4a 50%, #0f1a3a 100%);
+            color: var(--light);
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 212, 255, 0.15);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+            background: rgba(0, 212, 255, 0.08);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: rgba(240, 240, 255, 0.85);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+            color: var(--light);
+        }
+
+        .author-info p {
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            color: white;
+            text-align: center;
+        }
+
+        .newsletter-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .newsletter p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 1rem;
+            outline: none;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .newsletter-btn {
+            padding: 0 30px;
+            background: rgba(10, 14, 39, 0.9);
+            color: white;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background: rgba(10, 14, 39, 1);
+            transform: scale(1.05);
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.98) 0%, rgba(26, 31, 74, 0.98) 100%);
+            box-shadow: -5px 0 30px rgba(0, 212, 255, 0.2);
+            z-index: 2000;
+            transition: right 0.4s ease;
+            color: var(--light);
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            color: var(--light);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+
+        .close-cart:hover {
+            color: var(--primary);
+        }
+
+        .cart-items {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+        }
+
+        .cart-item-image {
+            width: 64px;
+            height: 64px;
+            min-width: 64px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex: 0 0 64px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 1px solid rgba(0,212,255,0.08);
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cart-item-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--light);
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .quantity-btn {
+            width: 25px;
+            height: 25px;
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item-remove:hover {
+            color: var(--primary);
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--light);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* Wishlist Sidebar */
+        .wishlist-sidebar {
+            position: fixed;
+            top: 0;
+            left: -420px;
+            width: 380px;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.98) 0%, rgba(26, 31, 74, 0.98) 100%);
+            box-shadow: 5px 0 30px rgba(0, 212, 255, 0.15);
+            z-index: 2000;
+            transition: left 0.4s ease;
+            color: var(--light);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(0, 212, 255, 0.08);
+        }
+
+        .wishlist-sidebar.active {
+            left: 0;
+        }
+
+        .wishlist-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(0,212,255,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wishlist-header h3 { color: var(--light); }
+
+        .close-wishlist {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .wishlist-items {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: grid;
+            gap: 15px;
+        }
+
+        .wishlist-card {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(0,212,255,0.03);
+            border: 1px solid rgba(0,212,255,0.04);
+        }
+
+        .wishlist-card img { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; }
+
+        .wishlist-info { flex: 1; }
+
+        .wishlist-actions { display: flex; gap: 8px; }
+
+        .wishlist-footer { padding: 20px; border-top: 1px solid rgba(0,212,255,0.08); }
+
+        /* Product Modal */
+        .product-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .product-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.98) 0%, rgba(26, 31, 74, 0.98) 100%);
+            width: 90%;
+            max-width: 900px;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            max-height: 90vh;
+            color: var(--light);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.3);
+        }
+
+        .modal-image {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .modal-details {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background: rgba(0, 212, 255, 0.2);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .modal-price {
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .modal-description {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: rgba(240, 240, 255, 0.8);
+        }
+
+        .size-selector {
+            margin-bottom: 20px;
+        }
+
+        .size-selector h4 {
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .sizes {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .size {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--light);
+        }
+
+        .size:hover {
+            border-color: var(--primary);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .size.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #000000 0%, #1a0033 50%, #0a0015 100%);
+            padding: 50px;
+            color: var(--light);
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+            color: rgba(240, 240, 255, 0.7);
+        }
+
+        .footer-links a {
+            color: rgba(240, 240, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 212, 255, 0.15);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50%;
+            color: var(--primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            color: rgba(0, 212, 255, 0.5);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            margin-top: 40px;
+        }
+
+        /* Loading Indicator */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--light);
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 212, 255, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.98) 0%, rgba(26, 31, 74, 0.98) 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+            z-index: 4000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, rgba(6, 255, 165, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+            border-color: var(--accent);
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+            border-color: var(--secondary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                padding-top: 100px;
+            }
+            
+            .hero-content {
+                margin-bottom: 50px;
+            }
+            
+            .shoe-showcase {
+                width: 100%;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .modal-content {
+                flex-direction: column;
+                max-height: 95vh;
+            }
+
+            .modal-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .featured-shoes, .about, .testimonials, .newsletter {
+                padding: 80px 20px;
+            }
+            
+            .floating-shoe {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .shoe-5 {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .newsletter-form, .search-box {
+                flex-direction: column;
+            }
+
+            .newsletter-input, .search-input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+
+            .newsletter-btn, .search-btn {
+                border-radius: 30px;
+                padding: 12px;
+            }
+
+            .shoe-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Bubble Background -->
+    <div class="bubbles" id="bubbles"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Feroni</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#shoes">Collection</a>
+            <a href="#about">About</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
+            <div class="nav-icons">
+                <div class="nav-icon search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="nav-icon wishlist-icon">
+                    <i class="far fa-heart"></i>
+                    <span class="icon-count" id="wishlist-count">0</span>
+                </div>
+                <div class="nav-icon cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="icon-count" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Step Into Style</h1>
+            <p>Discover the perfect blend of comfort, style, and innovation with AGFeroni premium footwear collection.</p>
+            <a href="#shoes" class="cta-button">Shop Now</a>
+        </div>
+        
+        <div class="shoe-showcase">
+            <div class="floating-shoes">
+                <div class="floating-shoe shoe-1" data-id="1">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="AGFeroni Running Shoe">
+                </div>
+                <div class="floating-shoe shoe-2" data-id="2">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="AGFeroni Basketball Shoe">
+                </div>
+                <div class="floating-shoe shoe-3" data-id="3">
+                    <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="AGFeroni Casual Shoe">
+                </div>
+                <div class="floating-shoe shoe-4" data-id="4">
+                    <img src="https://images.unsplash.com/photo-1605034313761-73ea4a0cfbf3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="AGFeroni Lifestyle Shoe">
+                </div>
+                <div class="floating-shoe shoe-5" data-id="5">
+                    <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="AGFeroni Featured Shoe">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wavy Divider -->
+    <div class="wave-divider">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+        </svg>
+    </div>
+
+    <!-- Featured Shoes -->
+    <section class="featured-shoes" id="shoes">
+        <h2 class="section-title">AGFeroni Collection</h2>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Search for shoes...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Shoes</button>
+            <button class="filter-btn" data-filter="running">Running</button>
+            <button class="filter-btn" data-filter="casual">Casual</button>
+            <button class="filter-btn" data-filter="basketball">Basketball</button>
+            <button class="filter-btn" data-filter="formal">Formal</button>
+            <button class="filter-btn" data-filter="hiking">Hiking</button>
+            <button class="filter-btn" data-filter="sneakers">Sneakers</button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Loading shoes...</p>
+        </div>
+        
+        <div class="shoes-container" id="shoes-container">
+            <!-- Shoes will be added dynamically with JavaScript -->
+        </div>
+    </section>
+
+    <!-- Wavy Divider (reversed) -->
+    <div class="wave-divider" style="transform: rotate(0deg);">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+        </svg>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Our Story</h2>
+                <p>AGFeroni was born from a passion for footwear that combines cutting-edge design with unparalleled comfort. Our journey began in 2010 with a simple mission: to create shoes that not only look exceptional but feel incredible with every step.</p>
+                <p>Each pair in our collection is crafted with precision, using premium materials and innovative technologies to ensure durability, support, and style that lasts.</p>
+                <p>We believe that the right pair of shoes can transform your day, your confidence, and your outlook on life. That's why we pour our hearts into every design, creating footwear that empowers you to step boldly into your world.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="AGFeroni Shoes Collection">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "I've never worn more comfortable shoes! The AGFeroni running shoes have completely transformed my workouts. The cushioning is incredible and they look amazing too."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer">
+                    </div>
+                    <div class="author-info">
+                        <h4>Michael Johnson</h4>
+                        <p>Professional Runner</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "As someone who's on their feet all day, comfort is my top priority. AGFeroni delivers both style and comfort. I own three pairs and they're all I wear now."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Customer">
+                    </div>
+                    <div class="author-info">
+                        <h4>Sarah Williams</h4>
+                        <p>Fashion Blogger</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "The quality is exceptional. I've had my AGFeroni formal shoes for over a year and they still look brand new. Definitely worth the investment for any professional."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-avatar">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Customer">
+                    </div>
+                    <div class="author-info">
+                        <h4>David Chen</h4>
+                        <p>Business Executive</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-content">
+            <h2>Stay in the Loop</h2>
+            <p>Subscribe to our newsletter for exclusive deals, new releases, and style tips.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be added dynamically -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Sidebar -->
+    <div class="wishlist-sidebar" id="wishlist-sidebar">
+        <div class="wishlist-header">
+            <h3>Your Wishlist</h3>
+            <button class="close-wishlist" id="close-wishlist">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="wishlist-items" id="wishlist-items">
+            <!-- Wishlist items will be added dynamically -->
+        </div>
+        <div class="wishlist-footer">
+            <button class="checkout-btn" id="wishlist-checkout">Move Selected to Cart</button>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="product-modal" id="product-modal">
+        <button class="close-modal" id="close-modal">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-content">
+            <div class="modal-image" id="modal-image"></div>
+            <div class="modal-details">
+                <h2 class="modal-title" id="modal-title"></h2>
+                <p class="modal-price" id="modal-price"></p>
+                <p class="modal-description" id="modal-description"></p>
+                
+                <div class="size-selector">
+                    <h4>Select Size</h4>
+                    <div class="sizes" id="size-selector">
+                        <!-- Sizes will be added dynamically -->
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="add-to-cart" id="modal-add-to-cart">Add to Cart</button>
+                    <button class="wishlist-btn" id="modal-wishlist">
+                        <i class="far fa-heart"></i> Wishlist
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>AGFeroni</h3>
+                <p>Premium footwear for every step of your journey. Experience comfort, style, and innovation with our exclusive collection.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Shop</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Running Shoes</a></li>
+                    <li><a href="#">Casual Shoes</a></li>
+                    <li><a href="#">Basketball Shoes</a></li>
+                    <li><a href="#">Formal Shoes</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping Info</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Shoe Street, Fashion District</li>
+                    <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    <li><i class="fas fa-envelope"></i> info@agferoni.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2023 AGFeroni. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Main application object
+        const AGFeroniApp = {
+            cart: [],
+            wishlist: [],
+            currentProduct: null,
+            
+            init() {
+                this.createBubbles();
+                this.displayShoes();
+                this.setupFilters();
+                this.setupSearch();
+                this.setupSmoothScrolling();
+                this.setupNavbarScroll();
+                this.setupCart();
+                this.setupWishlist();
+                this.setupMobileMenu();
+                this.setupNewsletter();
+                this.setupProductModal();
+                this.setupFloatingShoes();
+            },
+            
+            createBubbles() {
+                const bubblesContainer = document.getElementById('bubbles');
+                const bubbleCount = 20;
+                
+                for (let i = 0; i < bubbleCount; i++) {
+                    const bubble = document.createElement('div');
+                    bubble.classList.add('bubble');
+                    
+                    // Random size
+                    const size = Math.random() * 100 + 20;
+                    bubble.style.width = `${size}px`;
+                    bubble.style.height = `${size}px`;
+                    
+                    // Random position
+                    bubble.style.left = `${Math.random() * 100}%`;
+                    
+                    // Random animation delay and duration
+                    bubble.style.animationDelay = `${Math.random() * 15}s`;
+                    bubble.style.animationDuration = `${15 + Math.random() * 20}s`;
+                    
+                    bubblesContainer.appendChild(bubble);
+                }
+            },
+            
+            generateShoes() {
+                const shoes = [
+                    // Running Shoes (20+)
+                    {
+                        id: 1,
+                        name: "AGFeroni Velocity Pro",
+                        price: 129.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Experience ultimate performance with our Velocity Pro running shoes. Designed for serious runners, these shoes feature advanced cushioning technology and breathable mesh for maximum comfort during your longest runs.",
+                        rating: 4.8,
+                        reviewCount: 124,
+                        badge: "Bestseller",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 2,
+                        name: "AGFeroni Air Max Pro",
+                        price: 159.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1543508282-6319a3e2621f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Experience superior cushioning with the Air Max Pro. These running shoes feature our latest air technology for maximum impact absorption and energy return.",
+                        rating: 4.7,
+                        reviewCount: 95,
+                        badge: "New Tech",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 3,
+                        name: "AGFeroni Trail Blazer",
+                        price: 139.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1605348532760-6753d2c43329?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Conquer any terrain with the Trail Blazer. These rugged running shoes feature enhanced grip and waterproof technology, making them perfect for off-road adventures.",
+                        rating: 4.6,
+                        reviewCount: 142,
+                        badge: "Outdoor",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 4,
+                        name: "AGFeroni Speed Lite",
+                        price: 119.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Lightweight and responsive, the Speed Lite is designed for runners who value speed and agility. Minimalist design with maximum performance.",
+                        rating: 4.4,
+                        reviewCount: 87,
+                        badge: "Lightweight",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 5,
+                        name: "AGFeroni Marathon Elite",
+                        price: 169.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Engineered for distance runners, the Marathon Elite offers superior cushioning and energy return for those long training sessions and races.",
+                        rating: 4.8,
+                        reviewCount: 104,
+                        badge: "Elite",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 6,
+                        name: "AGFeroni Endurance Max",
+                        price: 139.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Go the distance with the Endurance Max. These running shoes feature maximum cushioning and support for high-mileage training.",
+                        rating: 4.6,
+                        reviewCount: 97,
+                        badge: "Max Cushion",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 7,
+                        name: "AGFeroni Stability Plus",
+                        price: 129.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Designed for runners who need extra support, the Stability Plus features guided support technology to prevent overpronation.",
+                        rating: 4.5,
+                        reviewCount: 113,
+                        badge: "Support",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 8,
+                        name: "AGFeroni Trail Runner",
+                        price: 119.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Transition seamlessly from road to trail with the Trail Runner. Aggressive tread pattern with road-running comfort for versatile training.",
+                        rating: 4.5,
+                        reviewCount: 107,
+                        badge: "Hybrid",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 9,
+                        name: "AGFeroni Carbon Race",
+                        price: 199.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Race day performance with carbon fiber plate technology. Designed for competitive runners seeking maximum energy return and speed.",
+                        rating: 4.8,
+                        reviewCount: 78,
+                        badge: "Racing",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 10,
+                        name: "AGFeroni Neon Runner",
+                        price: 129.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Stand out with neon accents and ultra-lightweight design. Perfect for night runs and high visibility.",
+                        rating: 4.7,
+                        reviewCount: 92,
+                        badge: "Neon",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 11,
+                        name: "AGFeroni Ultra Boost",
+                        price: 179.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Maximum energy return with our Ultra Boost technology. Perfect for runners seeking explosive power and comfort.",
+                        rating: 4.9,
+                        reviewCount: 156,
+                        badge: "Boost",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 12,
+                        name: "AGFeroni Flex Run",
+                        price: 109.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1543508282-6319a3e2621f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Natural flexibility with targeted support. The Flex Run adapts to your foot's movement for a more natural running experience.",
+                        rating: 4.5,
+                        reviewCount: 89,
+                        badge: "Flexible",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 13,
+                        name: "AGFeroni Cloud Cushion",
+                        price: 149.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1605348532760-6753d2c43329?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Experience cloud-like cushioning with every step. Advanced foam technology provides superior comfort on long runs.",
+                        rating: 4.7,
+                        reviewCount: 134,
+                        badge: "Comfort",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 14,
+                        name: "AGFeroni Speedster",
+                        price: 139.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Built for speed with a lightweight design and responsive cushioning. Perfect for tempo runs and races.",
+                        rating: 4.6,
+                        reviewCount: 78,
+                        badge: "Speed",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 15,
+                        name: "AGFeroni All Terrain",
+                        price: 159.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Versatile running shoes that perform on any surface. Durable construction with all-weather capabilities.",
+                        rating: 4.5,
+                        reviewCount: 112,
+                        badge: "Versatile",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 16,
+                        name: "AGFeroni React Pro",
+                        price: 169.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Advanced reactive foam provides exceptional energy return and durability for high-mileage runners.",
+                        rating: 4.8,
+                        reviewCount: 94,
+                        badge: "Pro",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 17,
+                        name: "AGFeroni Zero Drop",
+                        price: 149.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Minimalist design with zero drop from heel to toe. Promotes natural running form and foot strength.",
+                        rating: 4.4,
+                        reviewCount: 67,
+                        badge: "Minimalist",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 18,
+                        name: "AGFeroni Weather Shield",
+                        price: 139.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Waterproof and wind-resistant running shoes for all-weather training. Never let the elements stop your run.",
+                        rating: 4.6,
+                        reviewCount: 123,
+                        badge: "Weatherproof",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 19,
+                        name: "AGFeroni Recovery Run",
+                        price: 119.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Maximum cushioning for recovery runs and easy days. Gentle on tired muscles while maintaining responsiveness.",
+                        rating: 4.7,
+                        reviewCount: 88,
+                        badge: "Recovery",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 20,
+                        name: "AGFeroni Race Day Pro",
+                        price: 189.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Competition-ready racing flats with carbon fiber technology. Lightweight design for maximum speed on race day.",
+                        rating: 4.9,
+                        reviewCount: 56,
+                        badge: "Racing",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 21,
+                        name: "AGFeroni Trail Master",
+                        price: 149.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1605348532760-6753d2c43329?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Technical trail running shoes with aggressive lug pattern for maximum grip on challenging terrain.",
+                        rating: 4.7,
+                        reviewCount: 102,
+                        badge: "Trail",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 22,
+                        name: "AGFeroni City Runner",
+                        price: 129.99,
+                        category: "running",
+                        image: "https://images.unsplash.com/photo-1543508282-6319a3e2621f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Urban running shoes designed for pavement pounding. Durable outsole with responsive cushioning for city streets.",
+                        rating: 4.5,
+                        reviewCount: 145,
+                        badge: "Urban",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    
+                    // Casual Shoes (20+)
+                    {
+                        id: 23,
+                        name: "AGFeroni Urban Walker",
+                        price: 89.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Style meets comfort in our Urban Walker collection. Perfect for everyday wear, these shoes combine contemporary design with all-day comfort technology.",
+                        rating: 4.5,
+                        reviewCount: 203,
+                        badge: "Popular",
+                        sizes: [6, 7, 8, 9, 10, 11]
+                    },
+                    {
+                        id: 24,
+                        name: "AGFeroni Street Style",
+                        price: 79.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Elevate your everyday style with these versatile casual shoes. The perfect blend of comfort and urban aesthetics for the modern individual.",
+                        rating: 4.4,
+                        reviewCount: 178,
+                        badge: "Trending",
+                        sizes: [6, 7, 8, 9, 10, 11]
+                    },
+                    {
+                        id: 25,
+                        name: "AGFeroni Classic Loafers",
+                        price: 99.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Timeless style meets modern comfort in our Classic Loafers. Perfect for both casual outings and smart-casual occasions.",
+                        rating: 4.6,
+                        reviewCount: 156,
+                        badge: "Classic",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 26,
+                        name: "AGFeroni Canvas Comfort",
+                        price: 69.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1529810313689-1a5f4b3b3f6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Simple, comfortable, and stylish. Our Canvas Comfort shoes are perfect for everyday wear with their breathable fabric and cushioned insoles.",
+                        rating: 4.3,
+                        reviewCount: 245,
+                        badge: "Comfort",
+                        sizes: [6, 7, 8, 9, 10, 11]
+                    },
+                    {
+                        id: 27,
+                        name: "AGFeroni Slip-On Comfort",
+                        price: 79.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Easy on, easy off. Our Slip-On Comfort shoes combine convenience with style, featuring elastic side panels and memory foam insoles.",
+                        rating: 4.4,
+                        reviewCount: 189,
+                        badge: "Convenient",
+                        sizes: [6, 7, 8, 9, 10, 11]
+                    },
+                    {
+                        id: 28,
+                        name: "AGFeroni Moccasin Comfort",
+                        price: 79.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1529810313689-1a5f4b3b3f6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Soft, supple leather moccasins with flexible soles for ultimate comfort. Perfect for relaxing weekends and casual outings.",
+                        rating: 4.5,
+                        reviewCount: 167,
+                        badge: "Relaxed",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 29,
+                        name: "AGFeroni Suede Casual",
+                        price: 109.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Premium suede construction with a sleek silhouette. The perfect casual shoe for those who appreciate refined materials and craftsmanship.",
+                        rating: 4.7,
+                        reviewCount: 134,
+                        badge: "Premium",
+                        sizes: [6, 7, 8, 9, 10, 11]
+                    },
+                    {
+                        id: 30,
+                        name: "AGFeroni Driving Loafers",
+                        price: 139.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Luxurious driving loafers with flexible soles and premium leather. The perfect combination of comfort and sophistication for the modern gentleman.",
+                        rating: 4.7,
+                        reviewCount: 89,
+                        badge: "Luxury",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 31,
+                        name: "AGFeroni Boat Shoes",
+                        price: 89.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1529810313689-1a5f4b3b3f6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Nautical style meets everyday comfort. Our Boat Shoes feature non-marking soles and water-resistant leather for versatile wear.",
+                        rating: 4.5,
+                        reviewCount: 156,
+                        badge: "Nautical",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 32,
+                        name: "AGFeroni Urban Slip-On",
+                        price: 89.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1517263904808-5dc0d6e1c6b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Easy slip-on style for city life. Breathable mesh and flexible sole for all-day comfort.",
+                        rating: 4.4,
+                        reviewCount: 74,
+                        badge: "Urban",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 33,
+                        name: "AGFeroni Weekend Comfort",
+                        price: 79.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Your go-to shoes for relaxed weekends. Soft materials and flexible construction for ultimate comfort.",
+                        rating: 4.6,
+                        reviewCount: 198,
+                        badge: "Weekend",
+                        sizes: [6, 7, 8, 9, 10, 11]
+                    },
+                    {
+                        id: 34,
+                        name: "AGFeroni City Explorer",
+                        price: 99.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Designed for urban exploration with style and comfort. Durable yet fashionable for city adventures.",
+                        rating: 4.5,
+                        reviewCount: 112,
+                        badge: "Explorer",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 35,
+                        name: "AGFeroni Modern Classic",
+                        price: 119.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Timeless design with contemporary comfort features. The perfect balance of classic style and modern technology.",
+                        rating: 4.7,
+                        reviewCount: 134,
+                        badge: "Classic",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 36,
+                        name: "AGFeroni Everyday Essential",
+                        price: 69.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1529810313689-1a5f4b3b3f6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Your daily essential for comfort and style. Versatile design that works with any casual outfit.",
+                        rating: 4.4,
+                        reviewCount: 267,
+                        badge: "Essential",
+                        sizes: [6, 7, 8, 9, 10, 11]
+                    },
+                    {
+                        id: 37,
+                        name: "AGFeroni Premium Leather",
+                        price: 149.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Crafted from premium full-grain leather with meticulous attention to detail. Luxury casual wear at its finest.",
+                        rating: 4.8,
+                        reviewCount: 89,
+                        badge: "Premium",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 38,
+                        name: "AGFeroni Weekend Walker",
+                        price: 89.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Comfortable walking shoes for weekend adventures. Cushioned insoles and flexible soles for all-day wear.",
+                        rating: 4.6,
+                        reviewCount: 156,
+                        badge: "Walker",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 39,
+                        name: "AGFeroni City Chic",
+                        price: 109.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Sophisticated urban style with contemporary flair. Elevate your casual wardrobe with these fashion-forward shoes.",
+                        rating: 4.5,
+                        reviewCount: 98,
+                        badge: "Chic",
+                        sizes: [6, 7, 8, 9, 10, 11]
+                    },
+                    {
+                        id: 40,
+                        name: "AGFeroni Relaxed Fit",
+                        price: 79.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1529810313689-1a5f4b3b3f6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Extra roomy fit for maximum comfort. Perfect for those who prefer a more relaxed feel in their casual footwear.",
+                        rating: 4.7,
+                        reviewCount: 145,
+                        badge: "Relaxed",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 41,
+                        name: "AGFeroni Urban Nomad",
+                        price: 99.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Versatile shoes for the modern urban nomad. Style that transitions seamlessly from day to night.",
+                        rating: 4.6,
+                        reviewCount: 112,
+                        badge: "Nomad",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 42,
+                        name: "AGFeroni Weekend Escape",
+                        price: 89.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Your perfect companion for weekend getaways. Comfortable, stylish, and ready for adventure.",
+                        rating: 4.5,
+                        reviewCount: 134,
+                        badge: "Escape",
+                        sizes: [6, 7, 8, 9, 10, 11]
+                    },
+                    {
+                        id: 43,
+                        name: "AGFeroni Modern Minimalist",
+                        price: 119.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Clean lines and minimalist design for the contemporary wardrobe. Understated elegance with modern comfort.",
+                        rating: 4.7,
+                        reviewCount: 89,
+                        badge: "Minimalist",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 44,
+                        name: "AGFeroni City Comfort",
+                        price: 94.99,
+                        category: "casual",
+                        image: "https://images.unsplash.com/photo-1529810313689-1a5f4b3b3f6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Engineered for urban comfort with advanced cushioning technology. Your feet will thank you after a long day in the city.",
+                        rating: 4.6,
+                        reviewCount: 178,
+                        badge: "Comfort",
+                        sizes: [6, 7, 8, 9, 10, 11]
+                    },
+                    
+                    // Basketball Shoes (20+)
+                    {
+                        id: 45,
+                        name: "AGFeroni Court Dominance",
+                        price: 149.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Dominate the court with these high-performance basketball shoes. Featuring superior ankle support and responsive cushioning, they're designed to help you make those game-winning moves.",
+                        rating: 4.7,
+                        reviewCount: 89,
+                        badge: "New",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 46,
+                        name: "AGFeroni Court Flex",
+                        price: 119.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1584735175315-9d5df23860e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Unleash your agility on the court with the Court Flex. These lightweight basketball shoes provide exceptional flexibility without compromising on support.",
+                        rating: 4.5,
+                        reviewCount: 78,
+                        badge: "Flexible",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 47,
+                        name: "AGFeroni Dunk Pro",
+                        price: 139.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Elevate your game with the Dunk Pro. These basketball shoes feature enhanced cushioning and superior traction for explosive movements on the court.",
+                        rating: 4.6,
+                        reviewCount: 94,
+                        badge: "Performance",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 48,
+                        name: "AGFeroni Hoops Pro",
+                        price: 129.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Designed for serious ballers, the Hoops Pro combines lockdown support with responsive cushioning for optimal performance on the court.",
+                        rating: 4.6,
+                        reviewCount: 82,
+                        badge: "Pro",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 49,
+                        name: "AGFeroni Cross Trainer",
+                        price: 109.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Versatile performance for multiple sports. The Cross Trainer provides the support and flexibility needed for basketball, training, and casual wear.",
+                        rating: 4.4,
+                        reviewCount: 121,
+                        badge: "Versatile",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 50,
+                        name: "AGFeroni All Court",
+                        price: 109.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Versatile performance for indoor and outdoor courts. Durable outsole with responsive cushioning for any playing surface.",
+                        rating: 4.4,
+                        reviewCount: 115,
+                        badge: "All Surface",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 51,
+                        name: "AGFeroni Low Top Performance",
+                        price: 99.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Low profile design with high performance features. Perfect for players who prefer minimal ankle restriction without sacrificing support.",
+                        rating: 4.4,
+                        reviewCount: 96,
+                        badge: "Low Top",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 52,
+                        name: "AGFeroni Streetball Pro",
+                        price: 119.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Built for the concrete courts, the Streetball Pro features extra durability and traction for outdoor basketball and street play.",
+                        rating: 4.5,
+                        reviewCount: 104,
+                        badge: "Street",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 53,
+                        name: "AGFeroni Jump Pro",
+                        price: 149.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1584735175315-9d5df23860e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Maximize your vertical with advanced spring technology. The Jump Pro is engineered for players who dominate above the rim.",
+                        rating: 4.7,
+                        reviewCount: 67,
+                        badge: "Jump",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 54,
+                        name: "AGFeroni Ankle Support Pro",
+                        price: 139.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Maximum ankle support without sacrificing mobility. Essential for players with previous ankle injuries or those seeking extra stability.",
+                        rating: 4.6,
+                        reviewCount: 89,
+                        badge: "Support",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 55,
+                        name: "AGFeroni Quick Cut",
+                        price: 129.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Lightning-fast lateral movements with enhanced traction pattern. Designed for guards who rely on quick direction changes.",
+                        rating: 4.5,
+                        reviewCount: 78,
+                        badge: "Agility",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 56,
+                        name: "AGFeroni Post Dominance",
+                        price: 149.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1584735175315-9d5df23860e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Built for power players in the paint. Maximum cushioning and stability for post moves and rebounds.",
+                        rating: 4.7,
+                        reviewCount: 56,
+                        badge: "Power",
+                        sizes: [9, 10, 11, 12, 13, 14]
+                    },
+                    {
+                        id: 57,
+                        name: "AGFeroni Three-Point Specialist",
+                        price: 134.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Lightweight design with optimal court feel for shooters. Enhanced stability for those game-winning jump shots.",
+                        rating: 4.6,
+                        reviewCount: 72,
+                        badge: "Shooter",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 58,
+                        name: "AGFeroni Defensive Stopper",
+                        price: 139.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Lockdown defense starts from the ground up. Superior traction and lateral support for shutting down opponents.",
+                        rating: 4.5,
+                        reviewCount: 63,
+                        badge: "Defense",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 59,
+                        name: "AGFeroni Playmaker Pro",
+                        price: 144.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1584735175315-9d5df23860e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Designed for point guards who control the game. Optimal court feel with responsive cushioning for quick decisions.",
+                        rating: 4.7,
+                        reviewCount: 58,
+                        badge: "Playmaker",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 60,
+                        name: "AGFeroni All-Star Edition",
+                        price: 179.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Premium limited edition with exclusive materials and design. For players who demand the best in performance and style.",
+                        rating: 4.9,
+                        reviewCount: 34,
+                        badge: "Limited",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 61,
+                        name: "AGFeroni Outdoor Dominance",
+                        price: 119.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Durable construction specifically designed for outdoor courts. Extra rubber compound for extended wear on concrete surfaces.",
+                        rating: 4.5,
+                        reviewCount: 89,
+                        badge: "Outdoor",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 62,
+                        name: "AGFeroni Speed Edition",
+                        price: 139.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1584735175315-9d5df23860e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Ultra-lightweight design for players who rely on speed. Minimalist construction without compromising on support.",
+                        rating: 4.6,
+                        reviewCount: 71,
+                        badge: "Speed",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 63,
+                        name: "AGFeroni Power Forward",
+                        price: 154.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Maximum impact protection for big men. Extra cushioning and support for battling in the paint.",
+                        rating: 4.7,
+                        reviewCount: 47,
+                        badge: "Power",
+                        sizes: [9, 10, 11, 12, 13, 14]
+                    },
+                    {
+                        id: 64,
+                        name: "AGFeroni Sixth Man",
+                        price: 124.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Versatile performance for players who contribute in multiple ways. Balanced design for all-around game excellence.",
+                        rating: 4.5,
+                        reviewCount: 82,
+                        badge: "Versatile",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 65,
+                        name: "AGFeroni Clutch Performer",
+                        price: 159.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1584735175315-9d5df23860e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "When the game is on the line, trust the Clutch Performer. Enhanced stability and comfort for pressure situations.",
+                        rating: 4.8,
+                        reviewCount: 39,
+                        badge: "Clutch",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 66,
+                        name: "AGFeroni Team Edition",
+                        price: 129.99,
+                        category: "basketball",
+                        image: "https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Durable, comfortable, and affordable team shoe. Perfect for school teams and recreational leagues.",
+                        rating: 4.4,
+                        reviewCount: 156,
+                        badge: "Team",
+                        sizes: [8, 9, 10, 11, 12, 13]
+                    },
+                    
+                    // Formal Shoes (20+)
+                    {
+                        id: 67,
+                        name: "AGFeroni Executive Class",
+                        price: 179.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1605034313761-73ea4a0cfbf3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Make a statement in the boardroom with our Executive Class formal shoes. Crafted from premium leather with meticulous attention to detail, these shoes exude sophistication and class.",
+                        rating: 4.9,
+                        reviewCount: 67,
+                        badge: "Premium",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 68,
+                        name: "AGFeroni Oxford Elite",
+                        price: 189.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "The Oxford Elite represents the pinnacle of formal footwear. Handcrafted from the finest leather with impeccable attention to detail.",
+                        rating: 4.9,
+                        reviewCount: 89,
+                        badge: "Luxury",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 69,
+                        name: "AGFeroni Wingtip Brogues",
+                        price: 199.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Make a sophisticated statement with our Wingtip Brogues. Intricate detailing and premium leather construction for the discerning gentleman.",
+                        rating: 4.8,
+                        reviewCount: 73,
+                        badge: "Elegant",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 70,
+                        name: "AGFeroni Derby Shine",
+                        price: 159.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Make a polished impression with our Derby Shine. These formal shoes feature a premium shine finish and comfortable leather lining.",
+                        rating: 4.7,
+                        reviewCount: 91,
+                        badge: "Polished",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 71,
+                        name: "AGFeroni Monk Strap",
+                        price: 179.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Sophisticated style with a modern twist. The Monk Strap combines classic design with contemporary details for the fashion-forward professional.",
+                        rating: 4.7,
+                        reviewCount: 78,
+                        badge: "Sophisticated",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 72,
+                        name: "AGFeroni Double Monk",
+                        price: 219.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "The epitome of formal footwear elegance. Our Double Monk straps feature premium leather and meticulous craftsmanship for the discerning gentleman.",
+                        rating: 4.9,
+                        reviewCount: 64,
+                        badge: "Luxury",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 73,
+                        name: "AGFeroni Chelsea Boots",
+                        price: 169.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Effortlessly stylish Chelsea Boots with elastic side panels for easy wear. Perfect for both formal and smart-casual occasions.",
+                        rating: 4.6,
+                        reviewCount: 102,
+                        badge: "Versatile",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 74,
+                        name: "AGFeroni Velvet Loafers",
+                        price: 149.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Elegant velvet loafers for special occasions. Soft, luxurious feel with a sophisticated look.",
+                        rating: 4.6,
+                        reviewCount: 48,
+                        badge: "Velvet",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 75,
+                        name: "AGFeroni Classic Black Oxford",
+                        price: 179.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "The timeless black oxford that belongs in every professional's wardrobe. Impeccable craftsmanship and enduring style.",
+                        rating: 4.8,
+                        reviewCount: 124,
+                        badge: "Classic",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 76,
+                        name: "AGFeroni Brown Cap Toe",
+                        price: 169.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Rich brown leather with classic cap toe design. Versatile enough for the office and special occasions.",
+                        rating: 4.7,
+                        reviewCount: 89,
+                        badge: "Classic",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 77,
+                        name: "AGFeroni Tassel Loafers",
+                        price: 159.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Sophisticated tassel loafers in premium leather. The perfect balance of formal elegance and comfortable wear.",
+                        rating: 4.6,
+                        reviewCount: 67,
+                        badge: "Elegant",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 78,
+                        name: "AGFeroni Wholecut Oxford",
+                        price: 199.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Crafted from a single piece of leather for a seamless, elegant appearance. The pinnacle of formal shoe craftsmanship.",
+                        rating: 4.9,
+                        reviewCount: 42,
+                        badge: "Luxury",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 79,
+                        name: "AGFeroni Patent Leather",
+                        price: 189.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "High-shine patent leather for black-tie events and formal occasions. Makes a powerful style statement.",
+                        rating: 4.7,
+                        reviewCount: 56,
+                        badge: "Formal",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 80,
+                        name: "AGFeroni Two-Tone Oxfords",
+                        price: 174.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Bold two-tone design for the fashion-forward professional. Makes a statement while maintaining formal elegance.",
+                        rating: 4.5,
+                        reviewCount: 78,
+                        badge: "Fashion",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 81,
+                        name: "AGFeroni Slip-On Formal",
+                        price: 139.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "The convenience of slip-on design with formal elegance. Perfect for business travel and busy professionals.",
+                        rating: 4.6,
+                        reviewCount: 93,
+                        badge: "Convenient",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 82,
+                        name: "AGFeroni Executive Loafer",
+                        price: 149.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Premium loafers that bridge the gap between formal and business casual. Exceptional comfort for all-day wear.",
+                        rating: 4.7,
+                        reviewCount: 84,
+                        badge: "Executive",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 83,
+                        name: "AGFeroni Classic Brogues",
+                        price: 179.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Timeless brogue detailing with modern comfort features. The perfect choice for traditionalists with contemporary needs.",
+                        rating: 4.8,
+                        reviewCount: 76,
+                        badge: "Classic",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 84,
+                        name: "AGFeroni Italian Leather",
+                        price: 229.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Crafted from premium Italian leather with exquisite attention to detail. The ultimate in luxury formal footwear.",
+                        rating: 4.9,
+                        reviewCount: 38,
+                        badge: "Luxury",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 85,
+                        name: "AGFeroni Modern Oxford",
+                        price: 169.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1595341888016-a392ef81b7de?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Contemporary take on the classic oxford with slimmer profile and modern lasts. For the style-conscious professional.",
+                        rating: 4.7,
+                        reviewCount: 67,
+                        badge: "Modern",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 86,
+                        name: "AGFeroni Executive Derby",
+                        price: 159.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Versatile derby design suitable for various formal occasions. Comfortable fit with professional appearance.",
+                        rating: 4.6,
+                        reviewCount: 89,
+                        badge: "Executive",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 87,
+                        name: "AGFeroni Formal Slip-On",
+                        price: 144.99,
+                        category: "formal",
+                        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Elegant slip-on design for the modern professional. Combines convenience with sophisticated style.",
+                        rating: 4.5,
+                        reviewCount: 102,
+                        badge: "Modern",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    
+                    // Hiking Shoes (20+)
+                    {
+                        id: 88,
+                        name: "AGFeroni Mountain Trek",
+                        price: 169.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Conquer the toughest trails with the Mountain Trek. These hiking boots feature waterproof construction and superior ankle support for all your outdoor adventures.",
+                        rating: 4.7,
+                        reviewCount: 112,
+                        badge: "Outdoor",
+                        sizes: [7, 8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 89,
+                        name: "AGFeroni Trail Master",
+                        price: 149.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1545540730-ca9f68cb73c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Master any trail with these rugged hiking boots. Durable construction, waterproof membrane, and aggressive tread pattern for maximum grip.",
+                        rating: 4.7,
+                        reviewCount: 128,
+                        badge: "Durable",
+                        sizes: [7, 8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 90,
+                        name: "AGFeroni Explorer GTX",
+                        price: 179.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Gore-Tex waterproof technology meets rugged durability in the Explorer GTX. Your perfect companion for challenging outdoor expeditions.",
+                        rating: 4.8,
+                        reviewCount: 116,
+                        badge: "Waterproof",
+                        sizes: [7, 8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 91,
+                        name: "AGFeroni Alpine Trekker",
+                        price: 199.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1545540730-ca9f68cb73c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Conquer high altitudes with the Alpine Trekker. These mountaineering boots feature insulated construction and crampon compatibility.",
+                        rating: 4.8,
+                        reviewCount: 67,
+                        badge: "Alpine",
+                        sizes: [7, 8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 92,
+                        name: "AGFeroni Desert Hiker",
+                        price: 149.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Lightweight hiking shoes designed for warm climates and desert terrain. Breathable mesh upper with durable outsole for sandy conditions.",
+                        rating: 4.5,
+                        reviewCount: 89,
+                        badge: "Desert",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 93,
+                        name: "AGFeroni Winter Hiker",
+                        price: 189.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1545540730-ca9f68cb73c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Conquer winter trails with these insulated hiking boots. Waterproof construction with thermal insulation for cold weather adventures.",
+                        rating: 4.7,
+                        reviewCount: 93,
+                        badge: "Winter",
+                        sizes: [7, 8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 94,
+                        name: "AGFeroni Mountain Pro",
+                        price: 169.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Professional-grade hiking boots for serious mountaineers. Technical features for challenging alpine environments.",
+                        rating: 4.8,
+                        reviewCount: 78,
+                        badge: "Pro",
+                        sizes: [7, 8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 95,
+                        name: "AGFeroni Trail Runner Hiker",
+                        price: 139.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1545540730-ca9f68cb73c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Hybrid design combining trail running agility with hiking durability. Perfect for fast-paced hiking and light backpacking.",
+                        rating: 4.6,
+                        reviewCount: 112,
+                        badge: "Hybrid",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 96,
+                        name: "AGFeroni Waterproof Trekker",
+                        price: 159.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Fully waterproof construction with breathable membrane. Keep your feet dry in wet conditions without sacrificing comfort.",
+                        rating: 4.7,
+                        reviewCount: 134,
+                        badge: "Waterproof",
+                        sizes: [7, 8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 97,
+                        name: "AGFeroni Lightweight Hiker",
+                        price: 129.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1545540730-ca9f68cb73c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Ultra-lightweight design for day hikes and fast packing. All the protection you need without the weight.",
+                        rating: 4.5,
+                        reviewCount: 156,
+                        badge: "Lightweight",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 98,
+                        name: "AGFeroni All-Weather Hiker",
+                        price: 149.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Versatile hiking boots designed to perform in any weather condition. Dependable footwear for unpredictable environments.",
+                        rating: 4.6,
+                        reviewCount: 98,
+                        badge: "All-Weather",
+                        sizes: [7, 8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 99,
+                        name: "AGFeroni Backcountry Pro",
+                        price: 179.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1545540730-ca9f68cb73c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Technical boots for backcountry exploration and off-trail adventures. Maximum support and protection for rugged terrain.",
+                        rating: 4.8,
+                        reviewCount: 67,
+                        badge: "Backcountry",
+                        sizes: [7, 8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 100,
+                        name: "AGFeroni Day Hiker",
+                        price: 119.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Perfect for day hikes and weekend adventures. Comfortable right out of the box with excellent trail performance.",
+                        rating: 4.7,
+                        reviewCount: 189,
+                        badge: "Day Hike",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 101,
+                        name: "AGFeroni Trekking Sandal",
+                        price: 89.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1545540730-ca9f68cb73c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Hybrid sandal-shoe design for warm weather hiking and water crossings. Secure fit with open-air comfort.",
+                        rating: 4.4,
+                        reviewCount: 134,
+                        badge: "Sandal",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 102,
+                        name: "AGFeroni Approach Shoes",
+                        price: 139.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Technical approach shoes for scrambling and climbing approaches. Sticky rubber soles with precise edging capability.",
+                        rating: 4.6,
+                        reviewCount: 78,
+                        badge: "Technical",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 103,
+                        name: "AGFeroni Four-Season Hiker",
+                        price: 169.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1545540730-ca9f68cb73c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Versatile boots designed to perform year-round. Adaptable features for changing seasons and conditions.",
+                        rating: 4.7,
+                        reviewCount: 89,
+                        badge: "Four-Season",
+                        sizes: [7, 8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 104,
+                        name: "AGFeroni Trail Navigator",
+                        price: 149.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Confident footing on any trail with advanced traction technology. Navigate challenging terrain with ease.",
+                        rating: 4.6,
+                        reviewCount: 112,
+                        badge: "Navigation",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 105,
+                        name: "AGFeroni Backpacking Boots",
+                        price: 179.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1545540730-ca9f68cb73c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Supportive boots designed for multi-day backpacking trips. Carry heavy loads comfortably over long distances.",
+                        rating: 4.8,
+                        reviewCount: 76,
+                        badge: "Backpacking",
+                        sizes: [7, 8, 9, 10, 11, 12, 13]
+                    },
+                    {
+                        id: 106,
+                        name: "AGFeroni Mountain Light",
+                        price: 159.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Lightweight yet durable construction for alpine environments. Technical features without excessive weight.",
+                        rating: 4.7,
+                        reviewCount: 67,
+                        badge: "Alpine",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 107,
+                        name: "AGFeroni Trail Scout",
+                        price: 129.99,
+                        category: "hiking",
+                        image: "https://images.unsplash.com/photo-1545540730-ca9f68cb73c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Versatile hiking shoes for exploring new trails. Dependable performance with all-day comfort.",
+                        rating: 4.5,
+                        reviewCount: 145,
+                        badge: "Scout",
+                        sizes: [7, 8, 9, 10, 11, 12]
+                    },
+                    
+                    // Sneakers (20+)
+                    {
+                        id: 108,
+                        name: "AGFeroni Retro Runners",
+                        price: 109.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Bring back the classics with our Retro Runners. Vintage style with modern comfort technology for the perfect blend of nostalgia and performance.",
+                        rating: 4.5,
+                        reviewCount: 201,
+                        badge: "Vintage",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 109,
+                        name: "AGFeroni High Top Classic",
+                        price: 99.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "The classic high-top sneaker reimagined. Timeless style with modern comfort features for all-day wear.",
+                        rating: 4.5,
+                        reviewCount: 167,
+                        badge: "Classic",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 110,
+                        name: "AGFeroni Skate Pro",
+                        price: 89.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Built for the streets, the Skate Pro features reinforced stitching and extra cushioning for skateboarding and urban exploration.",
+                        rating: 4.5,
+                        reviewCount: 134,
+                        badge: "Skate",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 111,
+                        name: "AGFeroni Platform Sneakers",
+                        price: 119.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Make a statement with our Platform Sneakers. Elevated style with comfortable cushioning for a bold fashion statement.",
+                        rating: 4.6,
+                        reviewCount: 142,
+                        badge: "Statement",
+                        sizes: [5, 6, 7, 8, 9, 10, 11]
+                    },
+                    {
+                        id: 112,
+                        name: "AGFeroni Color Block",
+                        price: 94.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Make a bold statement with our Color Block sneakers. Vibrant color combinations with comfortable cushioning for all-day wear.",
+                        rating: 4.6,
+                        reviewCount: 178,
+                        badge: "Colorful",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 113,
+                        name: "AGFeroni Retro High",
+                        price: 124.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Vintage basketball-inspired sneakers with modern comfort. High-top design with premium materials for a classic look with contemporary feel.",
+                        rating: 4.6,
+                        reviewCount: 156,
+                        badge: "Retro",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 114,
+                        name: "AGFeroni Classic White",
+                        price: 99.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Timeless white sneakers for every wardrobe. Clean design, premium materials, and versatile style.",
+                        rating: 4.8,
+                        reviewCount: 210,
+                        badge: "Classic",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 115,
+                        name: "AGFeroni Street Style Pro",
+                        price: 119.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Contemporary street style with premium materials and construction. For those who value both fashion and function.",
+                        rating: 4.7,
+                        reviewCount: 134,
+                        badge: "Street",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 116,
+                        name: "AGFeroni Minimalist Sneaker",
+                        price: 89.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Clean, minimalist design with maximum comfort. Versatile enough for any casual outfit.",
+                        rating: 4.6,
+                        reviewCount: 189,
+                        badge: "Minimalist",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 117,
+                        name: "AGFeroni Chunky Sneaker",
+                        price: 129.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Bold, chunky silhouette with maximum cushioning. Fashion-forward design with exceptional comfort.",
+                        rating: 4.5,
+                        reviewCount: 156,
+                        badge: "Chunky",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 118,
+                        name: "AGFeroni Leather Classic",
+                        price: 139.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Premium leather construction with timeless design. The sophisticated choice for casual wear.",
+                        rating: 4.8,
+                        reviewCount: 98,
+                        badge: "Leather",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 119,
+                        name: "AGFeroni Slip-On Sneaker",
+                        price: 79.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Easy slip-on design with elastic side panels. Ultimate convenience without sacrificing style.",
+                        rating: 4.5,
+                        reviewCount: 223,
+                        badge: "Slip-On",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 120,
+                        name: "AGFeroni Retro Runner",
+                        price: 109.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Vintage-inspired running silhouette with contemporary comfort. Nostalgic style with modern performance.",
+                        rating: 4.6,
+                        reviewCount: 145,
+                        badge: "Retro",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 121,
+                        name: "AGFeroni Fashion Sneaker",
+                        price: 124.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Designer-inspired sneakers with premium details. Elevate your casual wardrobe with these fashion-forward kicks.",
+                        rating: 4.7,
+                        reviewCount: 89,
+                        badge: "Fashion",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 122,
+                        name: "AGFeroni Low Top Classic",
+                        price: 89.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Timeless low-top design with versatile style. The perfect everyday sneaker for any casual occasion.",
+                        rating: 4.6,
+                        reviewCount: 178,
+                        badge: "Classic",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 123,
+                        name: "AGFeroni Canvas Sneaker",
+                        price: 69.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Classic canvas construction with modern comfort. Affordable style that never goes out of fashion.",
+                        rating: 4.4,
+                        reviewCount: 267,
+                        badge: "Canvas",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 124,
+                        name: "AGFeroni Premium Suede",
+                        price: 149.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Luxurious suede upper with premium construction. Sophisticated sneakers for the style-conscious individual.",
+                        rating: 4.8,
+                        reviewCount: 76,
+                        badge: "Suede",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 125,
+                        name: "AGFeroni Athletic Casual",
+                        price: 99.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Sport-inspired design with casual comfort. The perfect blend of athletic performance and everyday style.",
+                        rating: 4.5,
+                        reviewCount: 156,
+                        badge: "Athletic",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 126,
+                        name: "AGFeroni Limited Edition",
+                        price: 179.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Exclusive limited edition with unique design elements. For collectors and sneaker enthusiasts.",
+                        rating: 4.9,
+                        reviewCount: 45,
+                        badge: "Limited",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    },
+                    {
+                        id: 127,
+                        name: "AGFeroni Everyday Sneaker",
+                        price: 79.99,
+                        category: "sneakers",
+                        image: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                        description: "Your go-to sneaker for daily wear. Comfortable, durable, and stylish for any casual occasion.",
+                        rating: 4.6,
+                        reviewCount: 289,
+                        badge: "Everyday",
+                        sizes: [6, 7, 8, 9, 10, 11, 12]
+                    }
+                ];
+                
+                return shoes;
+            },
+            
+            generateStarRating(rating) {
+                const fullStars = Math.floor(rating);
+                const hasHalfStar = rating % 1 !== 0;
+                let starsHTML = '';
+                
+                for (let i = 0; i < fullStars; i++) {
+                    starsHTML += '<i class="fas fa-star"></i>';
+                }
+                
+                if (hasHalfStar) {
+                    starsHTML += '<i class="fas fa-star-half-alt"></i>';
+                }
+                
+                const emptyStars = 5 - Math.ceil(rating);
+                for (let i = 0; i < emptyStars; i++) {
+                    starsHTML += '<i class="far fa-star"></i>';
+                }
+                
+                return starsHTML;
+            },
+            
+            displayShoes(filter = 'all', searchTerm = '') {
+                const shoesContainer = document.getElementById('shoes-container');
+                const loading = document.getElementById('loading');
+                const shoes = this.generateShoes();
+                
+                // Show loading
+                loading.classList.add('active');
+                shoesContainer.innerHTML = '';
+                
+                // Simulate loading delay
+                setTimeout(() => {
+                    // Filter shoes if needed
+                    let filteredShoes = filter === 'all' 
+                        ? shoes 
+                        : shoes.filter(shoe => shoe.category === filter);
+                    
+                    // Apply search filter if provided
+                    if (searchTerm) {
+                        const term = searchTerm.toLowerCase();
+                        filteredShoes = filteredShoes.filter(shoe => 
+                            shoe.name.toLowerCase().includes(term) || 
+                            shoe.category.toLowerCase().includes(term) ||
+                            shoe.description.toLowerCase().includes(term)
+                        );
+                    }
+                    
+                    if (filteredShoes.length === 0) {
+                        shoesContainer.innerHTML = `
+                            <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                                <h3>No shoes found</h3>
+                                <p>Try adjusting your search or filter criteria</p>
+                            </div>
+                        `;
+                    } else {
+                        filteredShoes.forEach(shoe => {
+                            const shoeCard = document.createElement('div');
+                            shoeCard.classList.add('shoe-card');
+                            shoeCard.setAttribute('data-category', shoe.category);
+                            
+                            // Generate star rating
+                            const stars = this.generateStarRating(shoe.rating);
+                            
+                            shoeCard.innerHTML = `
+                                <div class="shoe-image" style="background-image: url('${shoe.image}')"></div>
+                                ${shoe.badge ? `<div class="shoe-badge">${shoe.badge}</div>` : ''}
+                                <div class="shoe-info">
+                                    <h3 class="shoe-name">${shoe.name}</h3>
+                                    <div class="shoe-category">${shoe.category}</div>
+                                    <div class="shoe-price">$${shoe.price.toFixed(2)}</div>
+                                    <div class="shoe-rating">
+                                        <div class="stars">${stars}</div>
+                                        <div class="rating-count">(${shoe.reviewCount})</div>
+                                    </div>
+                                    <div class="shoe-actions">
+                                        <button class="add-to-cart" data-id="${shoe.id}">Add to Cart</button>
+                                        <button class="wishlist-btn" data-id="${shoe.id}">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button class="quick-view" data-id="${shoe.id}">Quick View</button>
+                                    </div>
+                                </div>
+                            `;
+                            
+                            shoesContainer.appendChild(shoeCard);
+                        });
+                        
+                        // Setup event listeners for the new buttons
+                        this.setupAddToCartButtons();
+                        this.setupWishlistButtons();
+                        this.setupQuickViewButtons();
+                    }
+                    
+                    // Hide loading
+                    loading.classList.remove('active');
+                }, 800);
+            },
+            
+            setupFilters() {
+                const filterButtons = document.querySelectorAll('.filter-btn');
+                
+                filterButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        // Remove active class from all buttons
+                        filterButtons.forEach(btn => btn.classList.remove('active'));
+                        
+                        // Add active class to clicked button
+                        button.classList.add('active');
+                        
+                        // Get filter value
+                        const filter = button.getAttribute('data-filter');
+                        
+                        // Display filtered shoes
+                        this.displayShoes(filter);
+                    });
+                });
+            },
+            
+            setupSearch() {
+                const searchInput = document.querySelector('.search-input');
+                const searchBtn = document.querySelector('.search-btn');
+                
+                const performSearch = () => {
+                    const searchTerm = searchInput.value.trim();
+                    const activeFilter = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+                    this.displayShoes(activeFilter, searchTerm);
+                };
+                
+                searchBtn.addEventListener('click', performSearch);
+                searchInput.addEventListener('keyup', (e) => {
+                    if (e.key === 'Enter') {
+                        performSearch();
+                    }
+                });
+            },
+            
+            setupCart() {
+                const cartIcon = document.getElementById('cart-icon');
+                const closeCart = document.getElementById('close-cart');
+                const cartSidebar = document.getElementById('cart-sidebar');
+                
+                // Toggle cart sidebar
+                cartIcon.addEventListener('click', () => {
+                    cartSidebar.classList.add('active');
+                });
+                
+                closeCart.addEventListener('click', () => {
+                    cartSidebar.classList.remove('active');
+                });
+                
+                // Close cart when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!cartSidebar.contains(e.target) && !cartIcon.contains(e.target)) {
+                        cartSidebar.classList.remove('active');
+                    }
+                });
+                
+                // Load cart from localStorage
+                const savedCart = localStorage.getItem('agferoni-cart');
+                if (savedCart) {
+                    this.cart = JSON.parse(savedCart);
+                    this.updateCartDisplay();
+                }
+            },
+            
+            setupAddToCartButtons() {
+                const addToCartButtons = document.querySelectorAll('.add-to-cart');
+                
+                addToCartButtons.forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const shoeId = parseInt(button.getAttribute('data-id'));
+                        this.addToCart(shoeId);
+                        
+                        // Add visual feedback
+                        const originalText = button.textContent;
+                        button.textContent = 'Added!';
+                        button.style.background = 'var(--secondary)';
+                        
+                        setTimeout(() => {
+                            button.textContent = originalText;
+                            button.style.background = '';
+                        }, 1500);
+                    });
+                });
+            },
+            
+            addToCart(shoeId, size = null) {
+                const shoes = this.generateShoes();
+                const shoe = shoes.find(s => s.id === shoeId);
+                
+                if (shoe) {
+                    // Check if item already in cart
+                    const existingItemIndex = this.cart.findIndex(item => 
+                        item.id === shoeId && item.size === size
+                    );
+                    
+                    if (existingItemIndex !== -1) {
+                        this.cart[existingItemIndex].quantity += 1;
+                    } else {
+                        this.cart.push({
+                            ...shoe,
+                            quantity: 1,
+                            size: size || shoe.sizes[0]
+                        });
+                    }
+                    
+                    this.updateCartDisplay();
+                    this.showToast('Item added to cart!', 'success');
+                    
+                    // Save to localStorage
+                    localStorage.setItem('agferoni-cart', JSON.stringify(this.cart));
+                }
+            },
+            
+            removeFromCart(shoeId, size) {
+                const normalizedSize = (size !== null && size !== undefined) ? parseInt(size) : null;
+                this.cart = this.cart.filter(item => !(item.id === shoeId && (normalizedSize === null ? true : item.size === normalizedSize)));
+                this.updateCartDisplay();
+                this.showToast('Item removed from cart', 'error');
+                
+                // Save to localStorage
+                localStorage.setItem('agferoni-cart', JSON.stringify(this.cart));
+            },
+            
+            updateCartItemQuantity(shoeId, size, change) {
+                const normalizedSize = (size !== null && size !== undefined) ? parseInt(size) : null;
+                const itemIndex = this.cart.findIndex(item => 
+                    item.id === shoeId && (normalizedSize === null ? true : item.size === normalizedSize)
+                );
+                
+                if (itemIndex !== -1) {
+                    this.cart[itemIndex].quantity += change;
+                    
+                    // Remove if quantity is 0 or less
+                    if (this.cart[itemIndex].quantity <= 0) {
+                        this.cart.splice(itemIndex, 1);
+                    }
+                    
+                    this.updateCartDisplay();
+                    
+                    // Save to localStorage
+                    localStorage.setItem('agferoni-cart', JSON.stringify(this.cart));
+                }
+            },
+            
+            updateCartDisplay() {
+                const cartCount = document.getElementById('cart-count');
+                const cartItems = document.getElementById('cart-items');
+                const cartTotal = document.getElementById('cart-total');
+                
+                // Update cart count
+                const totalItems = this.cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCount.textContent = totalItems;
+                
+                // Update cart items
+                cartItems.innerHTML = '';
+                
+                if (this.cart.length === 0) {
+                    cartItems.innerHTML = '<p style="text-align: center; padding: 40px 0;">Your cart is empty</p>';
+                } else {
+                    this.cart.forEach(item => {
+                        const cartItem = document.createElement('div');
+                        cartItem.classList.add('cart-item');
+                        
+                        cartItem.innerHTML = `
+                            <div class="cart-item-image">
+                                <img src="${item.image}" alt="${item.name}">
+                            </div>
+                            <div class="cart-item-details">
+                                <div class="cart-item-name">${item.name}</div>
+                                <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                                <div class="cart-item-quantity">
+                                    <button class="quantity-btn minus" data-id="${item.id}" data-size="${item.size}">-</button>
+                                    <span>${item.quantity}</span>
+                                    <button class="quantity-btn plus" data-id="${item.id}" data-size="${item.size}">+</button>
+                                </div>
+                                <button class="cart-item-remove" data-id="${item.id}" data-size="${item.size}">Remove</button>
+                            </div>
+                        `;
+                        
+                        cartItems.appendChild(cartItem);
+                    });
+                    
+                    // Add event listeners to remove buttons
+                    const removeButtons = document.querySelectorAll('.cart-item-remove');
+                    removeButtons.forEach(button => {
+                        button.addEventListener('click', () => {
+                            const itemId = parseInt(button.getAttribute('data-id'));
+                            const itemSize = button.getAttribute('data-size') ? parseInt(button.getAttribute('data-size')) : null;
+                            this.removeFromCart(itemId, itemSize);
+                        });
+                    });
+                    
+                    // Add event listeners to quantity buttons
+                    const minusButtons = document.querySelectorAll('.quantity-btn.minus');
+                    minusButtons.forEach(button => {
+                        button.addEventListener('click', () => {
+                            const itemId = parseInt(button.getAttribute('data-id'));
+                            const itemSize = button.getAttribute('data-size') ? parseInt(button.getAttribute('data-size')) : null;
+                            this.updateCartItemQuantity(itemId, itemSize, -1);
+                        });
+                    });
+                    
+                    const plusButtons = document.querySelectorAll('.quantity-btn.plus');
+                    plusButtons.forEach(button => {
+                        button.addEventListener('click', () => {
+                            const itemId = parseInt(button.getAttribute('data-id'));
+                            const itemSize = button.getAttribute('data-size') ? parseInt(button.getAttribute('data-size')) : null;
+                            this.updateCartItemQuantity(itemId, itemSize, 1);
+                        });
+                    });
+                }
+                
+                // Update total
+                const total = this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotal.textContent = `$${total.toFixed(2)}`;
+            },
+            
+            setupWishlist() {
+                // Load wishlist from localStorage if available
+                const savedWishlist = localStorage.getItem('agferoni-wishlist');
+                if (savedWishlist) {
+                    this.wishlist = JSON.parse(savedWishlist);
+                    this.updateWishlistDisplay();
+                }
+                // Open wishlist sidebar when clicking wishlist icon
+                const wishlistIcon = document.querySelector('.wishlist-icon') || document.querySelector('.nav-icon.wishlist-icon');
+                const wishlistSidebar = document.getElementById('wishlist-sidebar');
+                const closeWishlist = document.getElementById('close-wishlist');
+
+                if (wishlistIcon && wishlistSidebar) {
+                    wishlistIcon.addEventListener('click', () => {
+                        wishlistSidebar.classList.toggle('active');
+                    });
+                }
+
+                if (closeWishlist && wishlistSidebar) {
+                    closeWishlist.addEventListener('click', () => {
+                        wishlistSidebar.classList.remove('active');
+                    });
+                }
+                // Move selected wishlist items to cart
+                const wishlistCheckoutBtn = document.getElementById('wishlist-checkout');
+                if (wishlistCheckoutBtn) {
+                    wishlistCheckoutBtn.addEventListener('click', () => {
+                        const checkedBoxes = Array.from(document.querySelectorAll('.wishlist-select:checked'));
+                        if (checkedBoxes.length === 0) {
+                            this.showToast('Please select at least one item', 'error');
+                            return;
+                        }
+
+                        // Collect ids and process each
+                        const ids = checkedBoxes.map(cb => parseInt(cb.getAttribute('data-id')));
+                        ids.forEach(id => {
+                            // Find shoe info from generateShoes() or wishlist
+                            const shoes = this.generateShoes();
+                            const shoe = shoes.find(s => s.id === id) || this.wishlist.find(s => s.id === id);
+                            if (shoe) {
+                                this.addToCart(id, shoe.sizes ? shoe.sizes[0] : null);
+                                // Remove from wishlist
+                                this.toggleWishlist(id, null);
+                            }
+                        });
+
+                        // Refresh displays and close wishlist
+                        this.updateWishlistDisplay();
+                        this.updateCartDisplay();
+                        if (wishlistSidebar) wishlistSidebar.classList.remove('active');
+                        this.showToast('Moved selected items to cart', 'success');
+                    });
+                }
+            },
+            
+            setupWishlistButtons() {
+                const wishlistButtons = document.querySelectorAll('.wishlist-btn');
+                
+                wishlistButtons.forEach(button => {
+                    const shoeId = parseInt(button.getAttribute('data-id'));
+                    const isInWishlist = this.wishlist.some(item => item.id === shoeId);
+                    
+                    // Update button appearance based on wishlist status
+                    if (isInWishlist) {
+                        button.innerHTML = '<i class="fas fa-heart"></i>';
+                        button.style.color = 'var(--primary)';
+                    }
+                    
+                    button.addEventListener('click', () => {
+                        this.toggleWishlist(shoeId, button);
+                    });
+                });
+            },
+            
+            toggleWishlist(shoeId, button) {
+                const shoes = this.generateShoes();
+                const shoe = shoes.find(s => s.id === shoeId);
+                const index = this.wishlist.findIndex(item => item.id === shoeId);
+                
+                if (index === -1) {
+                    // Add to wishlist
+                    this.wishlist.push(shoe);
+                    if (button) {
+                        button.innerHTML = '<i class="fas fa-heart"></i>';
+                        button.style.color = 'var(--primary)';
+                        
+                        // Visual feedback
+                        button.style.background = 'var(--dark)';
+                        setTimeout(() => {
+                            button.style.background = '';
+                        }, 300);
+                    }
+                    this.showToast('Added to wishlist!', 'success');
+                } else {
+                    // Remove from wishlist
+                    this.wishlist.splice(index, 1);
+                    if (button) {
+                        button.innerHTML = '<i class="far fa-heart"></i>';
+                        button.style.color = '';
+                    }
+                    this.showToast('Removed from wishlist', 'error');
+                }
+                
+                this.updateWishlistDisplay();
+                
+                // Save to localStorage
+                localStorage.setItem('agferoni-wishlist', JSON.stringify(this.wishlist));
+            },
+            
+            updateWishlistDisplay() {
+                const wishlistCount = document.getElementById('wishlist-count');
+                const wishlistItemsContainer = document.getElementById('wishlist-items');
+                wishlistCount.textContent = this.wishlist.length;
+
+                // Render wishlist items in sidebar
+                if (wishlistItemsContainer) {
+                    wishlistItemsContainer.innerHTML = '';
+
+                    if (this.wishlist.length === 0) {
+                        wishlistItemsContainer.innerHTML = '<p style="text-align:center; padding:20px; color:rgba(240,240,255,0.7)">No items in wishlist</p>';
+                    } else {
+                        this.wishlist.forEach(item => {
+                            const card = document.createElement('div');
+                            card.className = 'wishlist-card';
+                            card.innerHTML = `
+                                <input type="checkbox" class="wishlist-select" data-id="${item.id}" aria-label="Select ${item.name}" />
+                                <img src="${item.image}" alt="${item.name}">
+                                <div class="wishlist-info">
+                                    <div style="font-weight:600; color:var(--light)">${item.name}</div>
+                                    <div style="color:var(--primary); font-weight:700">$${item.price.toFixed(2)}</div>
+                                </div>
+                                <div class="wishlist-actions">
+                                    <button class="add-to-cart small" data-id="${item.id}">Add</button>
+                                    <button class="remove-wishlist" data-id="${item.id}">Remove</button>
+                                </div>
+                            `;
+
+                            wishlistItemsContainer.appendChild(card);
+                        });
+
+                        // Add listeners for wishlist remove and add-to-cart
+                        wishlistItemsContainer.querySelectorAll('.remove-wishlist').forEach(btn => {
+                            btn.addEventListener('click', () => {
+                                const id = parseInt(btn.getAttribute('data-id'));
+                                this.toggleWishlist(id, null);
+                            });
+                        });
+
+                        wishlistItemsContainer.querySelectorAll('.add-to-cart.small').forEach(btn => {
+                            btn.addEventListener('click', () => {
+                                const id = parseInt(btn.getAttribute('data-id'));
+                                // Add first available size when moving to cart
+                                const shoes = this.generateShoes();
+                                const shoe = shoes.find(s => s.id === id) || this.wishlist.find(s => s.id === id);
+                                if (shoe) {
+                                    this.addToCart(id, shoe.sizes ? shoe.sizes[0] : null);
+                                    // Optionally remove from wishlist after moving
+                                }
+                            });
+                        });
+                        
+                        // Add support for selecting items (checkboxes) — no listeners needed per-checkbox here
+                    }
+                }
+            },
+            
+            setupProductModal() {
+                const modal = document.getElementById('product-modal');
+                const closeModal = document.getElementById('close-modal');
+                const modalAddToCart = document.getElementById('modal-add-to-cart');
+                const modalWishlist = document.getElementById('modal-wishlist');
+                
+                // Close modal
+                closeModal.addEventListener('click', () => {
+                    modal.classList.remove('active');
+                });
+                
+                // Close modal when clicking outside
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                    }
+                });
+                
+                // Add to cart from modal
+                modalAddToCart.addEventListener('click', () => {
+                    if (this.currentProduct) {
+                        const selectedSize = document.querySelector('.size.active');
+                        if (selectedSize) {
+                            const size = parseInt(selectedSize.textContent);
+                            this.addToCart(this.currentProduct.id, size);
+                            modal.classList.remove('active');
+                        } else {
+                            this.showToast('Please select a size', 'error');
+                        }
+                    }
+                });
+                
+                // Add to wishlist from modal
+                modalWishlist.addEventListener('click', () => {
+                    if (this.currentProduct) {
+                        this.toggleWishlist(this.currentProduct.id, modalWishlist);
+                    }
+                });
+            },
+            
+            setupQuickViewButtons() {
+                const quickViewButtons = document.querySelectorAll('.quick-view');
+                
+                quickViewButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const shoeId = parseInt(button.getAttribute('data-id'));
+                        this.openProductModal(shoeId);
+                    });
+                });
+            },
+            
+            setupFloatingShoes() {
+                const floatingShoes = document.querySelectorAll('.floating-shoe');
+                
+                floatingShoes.forEach(shoe => {
+                    shoe.addEventListener('click', () => {
+                        const shoeId = parseInt(shoe.getAttribute('data-id'));
+                        this.openProductModal(shoeId);
+                    });
+                });
+            },
+            
+            openProductModal(shoeId) {
+                const shoes = this.generateShoes();
+                const shoe = shoes.find(s => s.id === shoeId);
+                
+                if (shoe) {
+                    this.currentProduct = shoe;
+                    const modal = document.getElementById('product-modal');
+                    const modalImage = document.getElementById('modal-image');
+                    const modalTitle = document.getElementById('modal-title');
+                    const modalPrice = document.getElementById('modal-price');
+                    const modalDescription = document.getElementById('modal-description');
+                    const sizeSelector = document.getElementById('size-selector');
+                    const modalWishlist = document.getElementById('modal-wishlist');
+                    
+                    // Update modal content
+                    modalImage.style.backgroundImage = `url('${shoe.image}')`;
+                    modalTitle.textContent = shoe.name;
+                    modalPrice.textContent = `$${shoe.price.toFixed(2)}`;
+                    modalDescription.textContent = shoe.description;
+                    
+                    // Update wishlist button state
+                    const isInWishlist = this.wishlist.some(item => item.id === shoeId);
+                    if (isInWishlist) {
+                        modalWishlist.innerHTML = '<i class="fas fa-heart"></i> In Wishlist';
+                        modalWishlist.style.color = 'var(--primary)';
+                    } else {
+                        modalWishlist.innerHTML = '<i class="far fa-heart"></i> Wishlist';
+                        modalWishlist.style.color = '';
+                    }
+                    
+                    // Generate size options
+                    sizeSelector.innerHTML = '';
+                    shoe.sizes.forEach(size => {
+                        const sizeElement = document.createElement('div');
+                        sizeElement.classList.add('size');
+                        sizeElement.textContent = size;
+                        sizeElement.addEventListener('click', () => {
+                            document.querySelectorAll('.size').forEach(s => s.classList.remove('active'));
+                            sizeElement.classList.add('active');
+                        });
+                        sizeSelector.appendChild(sizeElement);
+                    });
+                    
+                    // Select first size by default
+                    if (sizeSelector.firstChild) {
+                        sizeSelector.firstChild.classList.add('active');
+                    }
+                    
+                    // Show modal
+                    modal.classList.add('active');
+                }
+            },
+            
+            setupMobileMenu() {
+                const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+                const navLinks = document.querySelector('.nav-links');
+                
+                mobileMenuBtn.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+                
+                // Close mobile menu when clicking on a link
+                navLinks.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navLinks.classList.remove('active');
+                    });
+                });
+            },
+            
+            setupNewsletter() {
+                const newsletterForm = document.querySelector('.newsletter-form');
+                
+                newsletterForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const email = newsletterForm.querySelector('.newsletter-input').value;
+                    
+                    // Simulate newsletter subscription
+                    this.showToast('Thanks for subscribing!', 'success');
+                    newsletterForm.reset();
+                });
+            },
+            
+            showToast(message, type = '') {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.className = 'toast';
+                
+                if (type) {
+                    toast.classList.add(type);
+                }
+                
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            },
+            
+            setupSmoothScrolling() {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        
+                        const targetId = this.getAttribute('href');
+                        if (targetId === '#') return;
+                        
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 80,
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+            },
+            
+            setupNavbarScroll() {
+                window.addEventListener('scroll', () => {
+                    const nav = document.querySelector('nav');
+                    if (window.scrollY > 50) {
+                        nav.style.background = 'rgba(41, 47, 54, 0.95)';
+                        nav.style.padding = '15px 50px';
+                    } else {
+                        nav.style.background = 'rgba(41, 47, 54, 0.8)';
+                        nav.style.padding = '20px 50px';
+                    }
+                });
+            }
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            AGFeroniApp.init();
+        });
+    </script>
+</body>
+</html>
